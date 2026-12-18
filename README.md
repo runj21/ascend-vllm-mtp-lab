@@ -21,6 +21,14 @@
 
 > 完整中文分析见 [`reports/完整分析报告.md`](reports/完整分析报告.md)。其中第四步、第五步为详细分析（执行过程 / 关键发现 / 问题原因 / 影响范围 / 改进建议），第二步、第三步仅保留结论速览。
 
+### 结果速览
+
+![配置性能对比](reports/figures/fig1_perf_compare.svg)
+
+![设备空泡占比](reports/figures/fig2_device_bubble.svg)
+
+![最终配置推荐](reports/figures/fig3_recommendation.svg)
+
 ---
 
 ## 实验设置
@@ -55,7 +63,8 @@
 ```
 .
 ├── reports/
-│   ├── 完整分析报告.md              中文总报告（step2/3 速览 + step4/5 详细）
+│   ├── 完整分析报告.md              中文总报告（step2/3 速览 + step4/5 详细 + 后续优化方向）
+│   ├── figures/                     3 张 SVG 图表（性能对比 / 设备空泡 / 配置推荐）
 │   ├── step2_基线与控制变量压测.md   第二步完整报告
 │   ├── step3_MTP退化根因诊断.md      第三步根因诊断（核心）
 │   ├── step3_Trace指标分析.md        第三步 trace 指标
@@ -72,6 +81,7 @@
 ├── scripts/
 │   ├── original/                    原始实验脚本（压测客户端、profiler、提示词等）
 │   ├── local/                       第四步/第五步驱动与分析脚本
+│   ├── figures/                     图表生成脚本（纯标准库，可复现 SVG）
 │   └── remote_helper/               脱敏 SSH 辅助脚本（环境变量读取凭据）
 ├── patches/                         隔离的 event.query 补丁（已回滚，仅留档）
 └── logs/step2_3/                    第二步/第三步服务与压测日志（IP 已脱敏）
