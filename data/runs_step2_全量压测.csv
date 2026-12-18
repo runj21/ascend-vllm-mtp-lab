@@ -1,0 +1,21 @@
+run_id,config_name,dataset,conc,target_in_tok,actual_out_tok,ttft_ms,tpot_ms,p99_tpot_ms,tps,peak_hbm_npu0_mb,peak_hbm_npu1_mb,status,notes
+baseline_eager-open_qa-1024-c1-20261218-085010,baseline_eager,open_qa,1,1024,128.0,133.1,120.07,128.78,8.32,55208,54867,ok,ok=1/1; sum_out_tok=128; wall_s=15.38; warmup=2(max_tok=16); max_tokens=128
+baseline_eager-open_qa-1024-c4-20261218-085030,baseline_eager,open_qa,4,1024,128.0,453.0,126.43,142.79,30.61,55210,54870,ok,ok=4/4; sum_out_tok=512; wall_s=16.73; warmup=2(max_tok=16); max_tokens=128
+baseline_eager-open_qa-1024-c8-20261218-085050,baseline_eager,open_qa,8,1024,128.0,797.6,120.71,159.22,61.84,55210,54870,ok,ok=8/8; sum_out_tok=1024; wall_s=16.56; warmup=2(max_tok=16); max_tokens=128
+baseline_eager-open_qa-4096-c1-20261218-085111,baseline_eager,open_qa,1,4096,128.0,564.2,123.53,135.19,7.88,55210,54870,ok,ok=1/1; sum_out_tok=128; wall_s=16.25; warmup=2(max_tok=16); max_tokens=128
+baseline_eager-open_qa-4096-c4-20261218-085132,baseline_eager,open_qa,4,4096,128.0,1328.1,123.62,173.99,29.18,55210,54870,ok,ok=4/4; sum_out_tok=512; wall_s=17.55; warmup=2(max_tok=16); max_tokens=128
+baseline_eager-open_qa-4096-c8-20261218-085155,baseline_eager,open_qa,8,4096,128.0,2180.1,124.61,162.58,53.2,55210,54870,ok,ok=8/8; sum_out_tok=1024; wall_s=19.25; warmup=2(max_tok=16); max_tokens=128
+graph_on-open_qa-1024-c1-20261218-085553,graph_on,open_qa,1,1024,128.0,204.7,12.08,17.89,73.61,55500,55163,ok,ok=1/1; sum_out_tok=128; wall_s=1.74; warmup=2(max_tok=16); max_tokens=128
+graph_on-open_qa-1024-c4-20261218-085556,graph_on,open_qa,4,1024,128.0,541.8,17.84,198.03,180.05,55502,55165,ok,ok=4/4; sum_out_tok=512; wall_s=2.84; warmup=2(max_tok=16); max_tokens=128
+graph_on-open_qa-1024-c8-20261218-085601,graph_on,open_qa,8,1024,128.0,969.2,23.33,216.66,256.79,55522,55185,ok,ok=8/8; sum_out_tok=1024; wall_s=3.99; warmup=2(max_tok=16); max_tokens=128
+graph_on-open_qa-4096-c1-20261218-085606,graph_on,open_qa,1,4096,128.0,826.6,12.02,12.58,54.4,55522,55185,ok,ok=1/1; sum_out_tok=128; wall_s=2.35; warmup=2(max_tok=16); max_tokens=128
+graph_on-open_qa-4096-c4-20261218-085611,graph_on,open_qa,4,4096,128.0,1793.0,22.56,221.8,108.52,55583,55245,ok,ok=4/4; sum_out_tok=512; wall_s=4.72; warmup=2(max_tok=16); max_tokens=128
+graph_on-open_qa-4096-c8-20261218-085618,graph_on,open_qa,8,4096,128.0,3129.2,34.74,225.84,133.01,55583,55245,ok,ok=8/8; sum_out_tok=1024; wall_s=7.70; warmup=2(max_tok=16); max_tokens=128
+chunked_prefill-mixed-mixed1024x4096-c4-20261218-090012,chunked_prefill,mixed,4,mixed_1024_4096,128.0,1126.6,22.43,232.4,126.98,55559,55224,ok,ok=4/4; sum_out_tok=512; wall_s=4.03; warmup=2(max_tok=16); max_tokens=128
+chunked_prefill-mixed-mixed1024x4096-c8-20261218-090018,chunked_prefill,mixed,8,mixed_1024_4096,128.0,1903.8,30.36,214.85,174.16,55578,55244,ok,ok=8/8; sum_out_tok=1024; wall_s=5.88; warmup=2(max_tok=16); max_tokens=128
+mtp_on-open_qa-1024-c1-20261218-090540,mtp_on,open_qa,1,1024,128.0,218.2,19.94,26.11,82.35,56030,55691,ok,ok=1/1; sum_out_tok=128; wall_s=1.55; warmup=2(max_tok=16); max_tokens=128
+mtp_on-open_qa-1024-c4-20261218-090545,mtp_on,open_qa,4,1024,128.0,2997.2,41.03,235.94,87.06,56031,55693,ok,ok=4/4; sum_out_tok=512; wall_s=5.88; warmup=2(max_tok=16); max_tokens=128
+mtp_on-open_qa-1024-c8-20261218-090552,mtp_on,open_qa,8,1024,128.0,993.3,37.5,222.53,274.84,56032,55694,ok,ok=8/8; sum_out_tok=1024; wall_s=3.73; warmup=2(max_tok=16); max_tokens=128
+mtp_on-code_summary-1024-c1-20261218-090557,mtp_on,code_summary,1,1024,128.0,220.4,19.39,20.24,79.15,56032,55694,ok,ok=1/1; sum_out_tok=128; wall_s=1.62; warmup=2(max_tok=16); max_tokens=128
+mtp_on-code_summary-1024-c4-20261218-090600,mtp_on,code_summary,4,1024,128.0,544.1,27.13,217.99,202.35,56032,55694,ok,ok=4/4; sum_out_tok=512; wall_s=2.53; warmup=2(max_tok=16); max_tokens=128
+mtp_on-code_summary-1024-c8-20261218-090604,mtp_on,code_summary,8,1024,128.0,973.2,35.82,218.34,281.86,56032,55694,ok,ok=8/8; sum_out_tok=1024; wall_s=3.63; warmup=2(max_tok=16); max_tokens=128

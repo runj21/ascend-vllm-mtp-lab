@@ -1,0 +1,15 @@
+diff --git a/vllm_ascend/worker/model_runner_v1.py b/vllm_ascend/worker/model_runner_v1.py
+index 30c76975b..4db878380 100644
+--- a/vllm_ascend/worker/model_runner_v1.py
++++ b/vllm_ascend/worker/model_runner_v1.py
+@@ -1490,7 +1490,9 @@ class NPUModelRunner(GPUModelRunner):
+         # Sync num_accepted_tokens from CPU (set by
+         # _update_states_after_model_execute for hybrid models).
+         if self.num_accepted_tokens_event is not None:
+-            self.num_accepted_tokens_event.synchronize()
++            # [step4 patch] skip redundant synchronize when event already signalled
++            if not self.num_accepted_tokens_event.query():
++                self.num_accepted_tokens_event.synchronize()
+             self._sync_num_accepted_tokens(
+                 num_reqs, has_prev_mapping=bool(prev_req_id_to_index)
+             )

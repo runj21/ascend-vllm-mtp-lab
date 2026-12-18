@@ -1,0 +1,19 @@
+# Credentials & local secrets
+.env
+*.pem
+*_token*
+*secret*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Runtime artifacts
+*.pid
+logs/hbm/

@@ -1,0 +1,7 @@
+server health OK: http://127.0.0.1:8000
+=== run mtp_on-code_summary-1024-c1-20261218-090557 ===
+{"run_id": "mtp_on-code_summary-1024-c1-20261218-090557", "config_name": "mtp_on", "dataset": "code_summary", "conc": 1, "target_in_tok": 1024, "actual_out_tok": 128.0, "ttft_ms": 220.4, "tpot_ms": 19.39, "p99_tpot_ms": 20.24, "tps": 79.15, "peak_hbm_npu0_mb": 56032, "peak_hbm_npu1_mb": 55694, "status": "ok", "notes": "ok=1/1; sum_out_tok=128; wall_s=1.62; warmup=2(max_tok=16); max_tokens=128"}
+=== run mtp_on-code_summary-1024-c4-20261218-090600 ===
+{"run_id": "mtp_on-code_summary-1024-c4-20261218-090600", "config_name": "mtp_on", "dataset": "code_summary", "conc": 4, "target_in_tok": 1024, "actual_out_tok": 128.0, "ttft_ms": 544.1, "tpot_ms": 27.13, "p99_tpot_ms": 217.99, "tps": 202.35, "peak_hbm_npu0_mb": 56032, "peak_hbm_npu1_mb": 55694, "status": "ok", "notes": "ok=4/4; sum_out_tok=512; wall_s=2.53; warmup=2(max_tok=16); max_tokens=128"}
+=== run mtp_on-code_summary-1024-c8-20261218-090604 ===
+{"run_id": "mtp_on-code_summary-1024-c8-20261218-090604", "config_name": "mtp_on", "dataset": "code_summary", "conc": 8, "target_in_tok": 1024, "actual_out_tok": 128.0, "ttft_ms": 973.2, "tpot_ms": 35.82, "p99_tpot_ms": 218.34, "tps": 281.86, "peak_hbm_npu0_mb": 56032, "peak_hbm_npu1_mb": 55694, "status": "ok", "notes": "ok=8/8; sum_out_tok=1024; wall_s=3.63; warmup=2(max_tok=16); max_tokens=128"}

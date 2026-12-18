@@ -1,0 +1,93 @@
+start_profile status: 200
+stop_profile status: 200
+{
+  "config_name": "mtp_on",
+  "case_name": "caseB_codesum_c8_1024",
+  "dataset": "code_summary",
+  "target_in_tok": 1024,
+  "conc": 8,
+  "max_tokens": 32,
+  "warmup": 2,
+  "wall_s": 3.179,
+  "success": 8,
+  "total": 8,
+  "results": [
+    {
+      "ok": true,
+      "ttft_ms": 305.75,
+      "tpot_ms": 144.36,
+      "latency_ms": 2904.41,
+      "out_tok": 32,
+      "chunks": 19,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 671.78,
+      "tpot_ms": 122.88,
+      "latency_ms": 3006.6,
+      "out_tok": 32,
+      "chunks": 20,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 989.53,
+      "tpot_ms": 108.04,
+      "latency_ms": 3042.44,
+      "out_tok": 32,
+      "chunks": 20,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 1301.08,
+      "tpot_ms": 96.73,
+      "latency_ms": 3042.29,
+      "out_tok": 32,
+      "chunks": 19,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 1618.34,
+      "tpot_ms": 81.25,
+      "latency_ms": 3081.02,
+      "out_tok": 32,
+      "chunks": 19,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 1927.07,
+      "tpot_ms": 63.91,
+      "latency_ms": 3141.53,
+      "out_tok": 32,
+      "chunks": 20,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 2231.87,
+      "tpot_ms": 50.53,
+      "latency_ms": 3141.55,
+      "out_tok": 32,
+      "chunks": 19,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 2539.1,
+      "tpot_ms": 35.47,
+      "latency_ms": 3177.66,
+      "out_tok": 32,
+      "chunks": 19,
+      "finish_reason": "length"
+    }
+  ],
+  "ttft_ms_mean": 1448.07,
+  "tpot_ms_mean": 87.9,
+  "latency_ms_mean": 3067.19,
+  "out_tok_sum": 256,
+  "tps": 80.52
+}

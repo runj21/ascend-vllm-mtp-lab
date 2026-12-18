@@ -1,0 +1,13 @@
+server health OK: http://127.0.0.1:8000
+=== run graph_on-open_qa-1024-c1-20261218-085553 ===
+{"run_id": "graph_on-open_qa-1024-c1-20261218-085553", "config_name": "graph_on", "dataset": "open_qa", "conc": 1, "target_in_tok": 1024, "actual_out_tok": 128.0, "ttft_ms": 204.7, "tpot_ms": 12.08, "p99_tpot_ms": 17.89, "tps": 73.61, "peak_hbm_npu0_mb": 55500, "peak_hbm_npu1_mb": 55163, "status": "ok", "notes": "ok=1/1; sum_out_tok=128; wall_s=1.74; warmup=2(max_tok=16); max_tokens=128"}
+=== run graph_on-open_qa-1024-c4-20261218-085556 ===
+{"run_id": "graph_on-open_qa-1024-c4-20261218-085556", "config_name": "graph_on", "dataset": "open_qa", "conc": 4, "target_in_tok": 1024, "actual_out_tok": 128.0, "ttft_ms": 541.8, "tpot_ms": 17.84, "p99_tpot_ms": 198.03, "tps": 180.05, "peak_hbm_npu0_mb": 55502, "peak_hbm_npu1_mb": 55165, "status": "ok", "notes": "ok=4/4; sum_out_tok=512; wall_s=2.84; warmup=2(max_tok=16); max_tokens=128"}
+=== run graph_on-open_qa-1024-c8-20261218-085601 ===
+{"run_id": "graph_on-open_qa-1024-c8-20261218-085601", "config_name": "graph_on", "dataset": "open_qa", "conc": 8, "target_in_tok": 1024, "actual_out_tok": 128.0, "ttft_ms": 969.2, "tpot_ms": 23.33, "p99_tpot_ms": 216.66, "tps": 256.79, "peak_hbm_npu0_mb": 55522, "peak_hbm_npu1_mb": 55185, "status": "ok", "notes": "ok=8/8; sum_out_tok=1024; wall_s=3.99; warmup=2(max_tok=16); max_tokens=128"}
+=== run graph_on-open_qa-4096-c1-20261218-085606 ===
+{"run_id": "graph_on-open_qa-4096-c1-20261218-085606", "config_name": "graph_on", "dataset": "open_qa", "conc": 1, "target_in_tok": 4096, "actual_out_tok": 128.0, "ttft_ms": 826.6, "tpot_ms": 12.02, "p99_tpot_ms": 12.58, "tps": 54.4, "peak_hbm_npu0_mb": 55522, "peak_hbm_npu1_mb": 55185, "status": "ok", "notes": "ok=1/1; sum_out_tok=128; wall_s=2.35; warmup=2(max_tok=16); max_tokens=128"}
+=== run graph_on-open_qa-4096-c4-20261218-085611 ===
+{"run_id": "graph_on-open_qa-4096-c4-20261218-085611", "config_name": "graph_on", "dataset": "open_qa", "conc": 4, "target_in_tok": 4096, "actual_out_tok": 128.0, "ttft_ms": 1793.0, "tpot_ms": 22.56, "p99_tpot_ms": 221.8, "tps": 108.52, "peak_hbm_npu0_mb": 55583, "peak_hbm_npu1_mb": 55245, "status": "ok", "notes": "ok=4/4; sum_out_tok=512; wall_s=4.72; warmup=2(max_tok=16); max_tokens=128"}
+=== run graph_on-open_qa-4096-c8-20261218-085618 ===
+{"run_id": "graph_on-open_qa-4096-c8-20261218-085618", "config_name": "graph_on", "dataset": "open_qa", "conc": 8, "target_in_tok": 4096, "actual_out_tok": 128.0, "ttft_ms": 3129.2, "tpot_ms": 34.74, "p99_tpot_ms": 225.84, "tps": 133.01, "peak_hbm_npu0_mb": 55583, "peak_hbm_npu1_mb": 55245, "status": "ok", "notes": "ok=8/8; sum_out_tok=1024; wall_s=7.70; warmup=2(max_tok=16); max_tokens=128"}

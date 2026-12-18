@@ -1,0 +1,91 @@
+{
+  "config_name": "graph_on",
+  "case_name": "caseB_codesum_c8_1024",
+  "dataset": "code_summary",
+  "target_in_tok": 1024,
+  "conc": 8,
+  "max_tokens": 32,
+  "warmup": 2,
+  "wall_s": 2.84,
+  "success": 8,
+  "total": 8,
+  "results": [
+    {
+      "ok": true,
+      "ttft_ms": 299.54,
+      "tpot_ms": 77.02,
+      "latency_ms": 2687.36,
+      "out_tok": 32,
+      "chunks": 32,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 615.75,
+      "tpot_ms": 67.96,
+      "latency_ms": 2722.53,
+      "out_tok": 32,
+      "chunks": 32,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 900.54,
+      "tpot_ms": 59.34,
+      "latency_ms": 2740.26,
+      "out_tok": 32,
+      "chunks": 32,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 1174.23,
+      "tpot_ms": 51.1,
+      "latency_ms": 2758.34,
+      "out_tok": 32,
+      "chunks": 32,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 1440.22,
+      "tpot_ms": 43.34,
+      "latency_ms": 2784.01,
+      "out_tok": 32,
+      "chunks": 32,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 1706.0,
+      "tpot_ms": 35.27,
+      "latency_ms": 2799.4,
+      "out_tok": 32,
+      "chunks": 32,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 1979.9,
+      "tpot_ms": 27.25,
+      "latency_ms": 2824.86,
+      "out_tok": 32,
+      "chunks": 32,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 2250.46,
+      "tpot_ms": 18.94,
+      "latency_ms": 2837.84,
+      "out_tok": 32,
+      "chunks": 32,
+      "finish_reason": "length"
+    }
+  ],
+  "ttft_ms_mean": 1295.83,
+  "tpot_ms_mean": 47.53,
+  "latency_ms_mean": 2769.33,
+  "out_tok_sum": 256,
+  "tps": 90.15
+}

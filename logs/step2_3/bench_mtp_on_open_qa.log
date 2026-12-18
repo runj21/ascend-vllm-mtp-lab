@@ -1,0 +1,7 @@
+server health OK: http://127.0.0.1:8000
+=== run mtp_on-open_qa-1024-c1-20261218-090540 ===
+{"run_id": "mtp_on-open_qa-1024-c1-20261218-090540", "config_name": "mtp_on", "dataset": "open_qa", "conc": 1, "target_in_tok": 1024, "actual_out_tok": 128.0, "ttft_ms": 218.2, "tpot_ms": 19.94, "p99_tpot_ms": 26.11, "tps": 82.35, "peak_hbm_npu0_mb": 56030, "peak_hbm_npu1_mb": 55691, "status": "ok", "notes": "ok=1/1; sum_out_tok=128; wall_s=1.55; warmup=2(max_tok=16); max_tokens=128"}
+=== run mtp_on-open_qa-1024-c4-20261218-090545 ===
+{"run_id": "mtp_on-open_qa-1024-c4-20261218-090545", "config_name": "mtp_on", "dataset": "open_qa", "conc": 4, "target_in_tok": 1024, "actual_out_tok": 128.0, "ttft_ms": 2997.2, "tpot_ms": 41.03, "p99_tpot_ms": 235.94, "tps": 87.06, "peak_hbm_npu0_mb": 56031, "peak_hbm_npu1_mb": 55693, "status": "ok", "notes": "ok=4/4; sum_out_tok=512; wall_s=5.88; warmup=2(max_tok=16); max_tokens=128"}
+=== run mtp_on-open_qa-1024-c8-20261218-090552 ===
+{"run_id": "mtp_on-open_qa-1024-c8-20261218-090552", "config_name": "mtp_on", "dataset": "open_qa", "conc": 8, "target_in_tok": 1024, "actual_out_tok": 128.0, "ttft_ms": 993.3, "tpot_ms": 37.5, "p99_tpot_ms": 222.53, "tps": 274.84, "peak_hbm_npu0_mb": 56032, "peak_hbm_npu1_mb": 55694, "status": "ok", "notes": "ok=8/8; sum_out_tok=1024; wall_s=3.73; warmup=2(max_tok=16); max_tokens=128"}

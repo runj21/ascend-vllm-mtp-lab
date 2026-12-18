@@ -1,0 +1,55 @@
+{
+  "config_name": "mtp_on",
+  "case_name": "caseA_openqa_c4_1024",
+  "dataset": "open_qa",
+  "target_in_tok": 1024,
+  "conc": 4,
+  "max_tokens": 32,
+  "warmup": 2,
+  "wall_s": 2.03,
+  "success": 4,
+  "total": 4,
+  "results": [
+    {
+      "ok": true,
+      "ttft_ms": 317.03,
+      "tpot_ms": 95.26,
+      "latency_ms": 1841.39,
+      "out_tok": 32,
+      "chunks": 17,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 777.56,
+      "tpot_ms": 70.65,
+      "latency_ms": 1908.17,
+      "out_tok": 32,
+      "chunks": 17,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 1100.5,
+      "tpot_ms": 54.45,
+      "latency_ms": 1971.84,
+      "out_tok": 32,
+      "chunks": 17,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 1427.99,
+      "tpot_ms": 35.37,
+      "latency_ms": 2029.41,
+      "out_tok": 32,
+      "chunks": 18,
+      "finish_reason": "length"
+    }
+  ],
+  "ttft_ms_mean": 905.77,
+  "tpot_ms_mean": 63.93,
+  "latency_ms_mean": 1937.7,
+  "out_tok_sum": 128,
+  "tps": 63.04
+}

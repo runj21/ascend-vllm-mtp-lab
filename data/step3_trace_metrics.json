@@ -1,0 +1,550 @@
+{
+  "graph_on_caseA": {
+    "op_rows": 60600,
+    "total_dur_ms": 1280.8205400000388,
+    "top10": [
+      [
+        "allreduceAicpuKernel",
+        2916,
+        453.56218000000075,
+        155.54258573388228
+      ],
+      [
+        "aclnnGroupedMatmulV5_GroupedMatmul_GroupedMatmul",
+        2880,
+        208.9746600000003,
+        72.56064583333344
+      ],
+      [
+        "aclnnMatmul_MatMulCommon_MatMulV2",
+        9596,
+        119.14917999999994,
+        12.416546477699036
+      ],
+      [
+        "aclnnChunkGatedDeltaRuleFwd_ChunkGatedDeltaRuleFwd_ChunkGatedDeltaRuleFwd",
+        120,
+        43.81024000000002,
+        365.0853333333335
+      ],
+      [
+        "aclnnMoeInitRoutingV3_MoeInitRoutingV3_MoeInitRoutingV3",
+        1440,
+        33.75146,
+        23.438513888888888
+      ],
+      [
+        "aclnnForeachAddListV2_ForeachAddListV2_ForeachAddList",
+        1440,
+        26.625619999999987,
+        18.490013888888882
+      ],
+      [
+        "aclnnRecurrentGatedDeltaRule_RecurrentGatedDeltaRule_RecurrentGatedDeltaRule",
+        1050,
+        25.473579999999995,
+        24.260552380952376
+      ],
+      [
+        "AddRmsNormBias",
+        2880,
+        21.225580000000043,
+        7.36999305555557
+      ],
+      [
+        "aclnnInplaceCopy_TransposeAiCore_Transpose",
+        993,
+        20.929780000000008,
+        21.0773212487412
+      ],
+      [
+        "CausalConv1d",
+        1170,
+        19.996079999999996,
+        17.09066666666666
+      ]
+    ],
+    "categories": {
+      "其他": {
+        "dur_ms": 291.1185200000002,
+        "count": 40970,
+        "share": 22.72906397956355
+      },
+      "Sampler/Index/Scatter(含MTP额外)": {
+        "dur_ms": 11.178380000000006,
+        "count": 1906,
+        "share": 0.872751462902029
+      },
+      "TP 通信/AllReduce": {
+        "dur_ms": 584.5315600000009,
+        "count": 5904,
+        "share": 45.63727249408282
+      },
+      "Attention/GDN": {
+        "dur_ms": 126.90846000000005,
+        "count": 4620,
+        "share": 9.908371706780732
+      },
+      "MoE/专家": {
+        "dur_ms": 267.0836200000002,
+        "count": 7200,
+        "share": 20.85254035666793
+      }
+    },
+    "trace_span_s": 1.7562625,
+    "busy_s": 0.8460405,
+    "idle_ratio": 0.5182721831161344,
+    "device_state_dur_ms": {
+      "Computing": 696.2889799999926,
+      "Communication": 125.55275999999996,
+      "Free": 934.4207200007208
+    },
+    "device_free_ratio": 0.5320507277712588,
+    "api": {
+      "launch_cnt": 10996,
+      "launch_ms": 122.87777,
+      "sync_event_cnt": 74,
+      "sync_event_ms": 193.95732,
+      "sync_stream_cnt": 32,
+      "sync_stream_ms": 13.46843,
+      "mdl_exec_cnt": 32,
+      "mdl_exec_ms": 75.84661,
+      "node_launch_cnt": null
+    },
+    "client": {
+      "wall_s": 1.766,
+      "ttft_ms": 749.6,
+      "latency_ms": 1718.95,
+      "tps": 72.47,
+      "out_tok": 128,
+      "decode_ms_per_tok": 31.269354838709678,
+      "conc": 4,
+      "chunks": [
+        32,
+        32,
+        32,
+        32
+      ]
+    },
+    "meta": {
+      "config": "graph_on",
+      "case": "caseA",
+      "dataset": "open_qa",
+      "conc": 4,
+      "target_in_tok": 1024
+    }
+  },
+  "graph_on_caseB": {
+    "op_rows": 69727,
+    "total_dur_ms": 1754.513140000082,
+    "top10": [
+      [
+        "allreduceAicpuKernel",
+        3240,
+        510.8021199999997,
+        157.6549753086419
+      ],
+      [
+        "aclnnGroupedMatmulV5_GroupedMatmul_GroupedMatmul",
+        3200,
+        331.9323800000007,
+        103.72886875000022
+      ],
+      [
+        "aclnnMatmul_MatMulCommon_MatMulV2",
+        10520,
+        141.1830799999996,
+        13.420444866920112
+      ],
+      [
+        "aclnnChunkGatedDeltaRuleFwd_ChunkGatedDeltaRuleFwd_ChunkGatedDeltaRuleFwd",
+        240,
+        87.43399999999998,
+        364.3083333333333
+      ],
+      [
+        "aclnnMoeInitRoutingV3_MoeInitRoutingV3_MoeInitRoutingV3",
+        1600,
+        49.17434,
+        30.733962500000004
+      ],
+      [
+        "aclnnInplaceCopy_TransposeAiCore_Transpose",
+        1957,
+        40.18091999999993,
+        20.53189575881448
+      ],
+      [
+        "aclnnMatmul_MatMulV3Common_MatMulV3",
+        320,
+        37.47859999999998,
+        117.12062499999993
+      ],
+      [
+        "AddRmsNormBias",
+        3200,
+        37.020159999999834,
+        11.568799999999948
+      ],
+      [
+        "aclnnRecurrentGatedDeltaRule_RecurrentGatedDeltaRule_RecurrentGatedDeltaRule",
+        1170,
+        36.51250000000003,
+        31.207264957264982
+      ],
+      [
+        "CausalConv1d",
+        1410,
+        34.574699999999986,
+        24.52106382978722
+      ]
+    ],
+    "categories": {
+      "其他": {
+        "dur_ms": 406.01895999999965,
+        "count": 47274,
+        "share": 23.1414032043089
+      },
+      "Sampler/Index/Scatter(含MTP额外)": {
+        "dur_ms": 15.750959999999987,
+        "count": 2113,
+        "share": 0.8977396430327818
+      },
+      "TP 通信/AllReduce": {
+        "dur_ms": 701.2788799999997,
+        "count": 6560,
+        "share": 39.969998742783254
+      },
+      "Attention/GDN": {
+        "dur_ms": 212.07104000000007,
+        "count": 5780,
+        "share": 12.087173083240069
+      },
+      "MoE/专家": {
+        "dur_ms": 419.3933000000007,
+        "count": 8000,
+        "share": 23.90368532663033
+      }
+    },
+    "trace_span_s": 2.82898475,
+    "busy_s": 1.25093175,
+    "idle_ratio": 0.5578160150916331,
+    "device_state_dur_ms": {
+      "Computing": 1053.2342600000354,
+      "Communication": 184.4664400000007,
+      "Free": 1591.2840800007775
+    },
+    "device_free_ratio": 0.5624929802557368,
+    "api": {
+      "launch_cnt": 19795,
+      "launch_ms": 189.31713,
+      "sync_event_cnt": 82,
+      "sync_event_ms": 253.97898,
+      "sync_stream_cnt": 32,
+      "sync_stream_ms": 63.51303,
+      "mdl_exec_cnt": 32,
+      "mdl_exec_ms": 61.17234,
+      "node_launch_cnt": null
+    },
+    "client": {
+      "wall_s": 2.84,
+      "ttft_ms": 1295.83,
+      "latency_ms": 2769.33,
+      "tps": 90.15,
+      "out_tok": 256,
+      "decode_ms_per_tok": 47.53225806451613,
+      "conc": 8,
+      "chunks": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ]
+    },
+    "meta": {
+      "config": "graph_on",
+      "case": "caseB",
+      "dataset": "code_summary",
+      "conc": 8,
+      "target_in_tok": 1024
+    }
+  },
+  "mtp_on_caseA": {
+    "op_rows": 44066,
+    "total_dur_ms": 1035.5245600000055,
+    "top10": [
+      [
+        "allreduceAicpuKernel",
+        1848,
+        295.48861999999946,
+        159.89643939393912
+      ],
+      [
+        "aclnnGroupedMatmulV5_GroupedMatmul_GroupedMatmul",
+        1804,
+        183.19144000000006,
+        101.54736141906876
+      ],
+      [
+        "aclnnMatmul_MatMulCommon_MatMulV2",
+        5974,
+        90.95807999999995,
+        15.2256578506863
+      ],
+      [
+        "aclnnChunkGatedDeltaRuleFwd_ChunkGatedDeltaRuleFwd_ChunkGatedDeltaRuleFwd",
+        120,
+        43.821940000000026,
+        365.1828333333335
+      ],
+      [
+        "aclnnMoeInitRoutingV3_MoeInitRoutingV3_MoeInitRoutingV3",
+        902,
+        27.140019999999993,
+        30.088713968957865
+      ],
+      [
+        "aclnnInplaceCopy_TransposeAiCore_Transpose",
+        1022,
+        19.992980000000035,
+        19.562602739726064
+      ],
+      [
+        "aclnnMatmul_MatMulV3Common_MatMulV3",
+        164,
+        19.101020000000005,
+        116.46963414634149
+      ],
+      [
+        "AddRmsNormBias",
+        1804,
+        18.82351999999991,
+        10.434323725055382
+      ],
+      [
+        "aclnnRecurrentGatedDeltaRule_RecurrentGatedDeltaRule_RecurrentGatedDeltaRule",
+        630,
+        18.80488,
+        29.849015873015876
+      ],
+      [
+        "aclnnForeachAddListV2_ForeachAddListV2_ForeachAddList",
+        902,
+        17.34303999999999,
+        19.22731707317072
+      ]
+    ],
+    "categories": {
+      "其他": {
+        "dur_ms": 235.63889999999975,
+        "count": 28806,
+        "share": 22.75551050184638
+      },
+      "Sampler/Index/Scatter(含MTP额外)": {
+        "dur_ms": 44.96703999999998,
+        "count": 3798,
+        "share": 4.342440704641495
+      },
+      "TP 通信/AllReduce": {
+        "dur_ms": 420.50343999999853,
+        "count": 3828,
+        "share": 40.60777080941434
+      },
+      "Attention/GDN": {
+        "dur_ms": 104.03852000000002,
+        "count": 3124,
+        "share": 10.046938915673758
+      },
+      "MoE/专家": {
+        "dur_ms": 230.37666000000007,
+        "count": 4510,
+        "share": 22.247339068423333
+      }
+    },
+    "trace_span_s": 2.018528,
+    "busy_s": 0.77156325,
+    "idle_ratio": 0.6177594514418427,
+    "device_state_dur_ms": {
+      "Computing": 614.7511000000072,
+      "Communication": 115.0767399999999,
+      "Free": 1288.70008000032
+    },
+    "device_free_ratio": 0.6384355981561608,
+    "api": {
+      "launch_cnt": 14350,
+      "launch_ms": 147.29338,
+      "sync_event_cnt": 109,
+      "sync_event_ms": 167.07426,
+      "sync_stream_cnt": 18,
+      "sync_stream_ms": 0.20936000000000002,
+      "mdl_exec_cnt": 36,
+      "mdl_exec_ms": 90.20363,
+      "node_launch_cnt": null
+    },
+    "client": {
+      "wall_s": 2.03,
+      "ttft_ms": 905.77,
+      "latency_ms": 1937.7,
+      "tps": 63.04,
+      "out_tok": 128,
+      "decode_ms_per_tok": 33.28806451612903,
+      "conc": 4,
+      "chunks": [
+        17,
+        17,
+        17,
+        18
+      ]
+    },
+    "meta": {
+      "config": "mtp_on",
+      "case": "caseA",
+      "dataset": "open_qa",
+      "conc": 4,
+      "target_in_tok": 1024
+    }
+  },
+  "mtp_on_caseB": {
+    "op_rows": 57687,
+    "total_dur_ms": 1594.6836999999925,
+    "top10": [
+      [
+        "allreduceAicpuKernel",
+        2268,
+        361.0066600000007,
+        159.1740123456793
+      ],
+      [
+        "aclnnGroupedMatmulV5_GroupedMatmul_GroupedMatmul",
+        2214,
+        313.59487999999976,
+        141.64177055103875
+      ],
+      [
+        "aclnnMatmul_MatMulCommon_MatMulV2",
+        7205,
+        116.56475999999978,
+        16.178315058986783
+      ],
+      [
+        "aclnnChunkGatedDeltaRuleFwd_ChunkGatedDeltaRuleFwd_ChunkGatedDeltaRuleFwd",
+        240,
+        87.47725999999994,
+        364.4885833333331
+      ],
+      [
+        "aclnnMoeInitRoutingV3_MoeInitRoutingV3_MoeInitRoutingV3",
+        1107,
+        45.05672000000005,
+        40.70164408310754
+      ],
+      [
+        "aclnnInplaceCopy_TransposeAiCore_Transpose",
+        1998,
+        38.881499999999974,
+        19.460210210210196
+      ],
+      [
+        "aclnnMatmul_MatMulV3Common_MatMulV3",
+        328,
+        38.08424000000001,
+        116.11048780487806
+      ],
+      [
+        "AddRmsNormBias",
+        2214,
+        35.29695999999998,
+        15.942619692863586
+      ],
+      [
+        "aclnnInplaceIndexCopy_ScatterUpdateAiCore_ScatterUpdate",
+        420,
+        34.03996,
+        81.04752380952381
+      ],
+      [
+        "aclnnRecurrentGatedDeltaRule_RecurrentGatedDeltaRule_RecurrentGatedDeltaRule",
+        780,
+        30.30192000000001,
+        38.8486153846154
+      ]
+    ],
+    "categories": {
+      "其他": {
+        "dur_ms": 356.24073999999956,
+        "count": 36746,
+        "share": 22.339272672066645
+      },
+      "Sampler/Index/Scatter(含MTP额外)": {
+        "dur_ms": 91.56077999999998,
+        "count": 6304,
+        "share": 5.741626380203197
+      },
+      "TP 通信/AllReduce": {
+        "dur_ms": 565.4140799999986,
+        "count": 4698,
+        "share": 35.45618983877501
+      },
+      "Attention/GDN": {
+        "dur_ms": 187.51520000000005,
+        "count": 4404,
+        "share": 11.758770720488391
+      },
+      "MoE/专家": {
+        "dur_ms": 393.95289999999983,
+        "count": 5535,
+        "share": 24.70414038846711
+      }
+    },
+    "trace_span_s": 3.166782,
+    "busy_s": 1.2580225,
+    "idle_ratio": 0.6027442053163117,
+    "device_state_dur_ms": {
+      "Computing": 1028.9623799999902,
+      "Communication": 192.59284000000022,
+      "Free": 1947.8120800004065
+    },
+    "device_free_ratio": 0.6145744231033629,
+    "api": {
+      "launch_cnt": 25957,
+      "launch_ms": 274.34290999999996,
+      "sync_event_cnt": 134,
+      "sync_event_ms": 259.50112,
+      "sync_stream_cnt": 19,
+      "sync_stream_ms": 0.93363,
+      "mdl_exec_cnt": 38,
+      "mdl_exec_ms": 68.21477,
+      "node_launch_cnt": null
+    },
+    "client": {
+      "wall_s": 3.179,
+      "ttft_ms": 1448.07,
+      "latency_ms": 3067.19,
+      "tps": 80.52,
+      "out_tok": 256,
+      "decode_ms_per_tok": 52.22967741935484,
+      "conc": 8,
+      "chunks": [
+        19,
+        20,
+        20,
+        19,
+        19,
+        20,
+        19,
+        19
+      ]
+    },
+    "meta": {
+      "config": "mtp_on",
+      "case": "caseB",
+      "dataset": "code_summary",
+      "conc": 8,
+      "target_in_tok": 1024
+    }
+  }
+}

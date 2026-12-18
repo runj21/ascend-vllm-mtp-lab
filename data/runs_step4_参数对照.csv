@@ -1,0 +1,7 @@
+run_id,config_name,dataset,conc,target_in_tok,actual_out_tok,ttft_ms,tpot_ms,p99_tpot_ms,tps,peak_hbm_npu0_mb,peak_hbm_npu1_mb,status,notes
+mtp_no_async-open_qa-1024-c4-20261218-144509,mtp_no_async,open_qa,4,1024,128.0,588.8,32.47,232.91,174.51,56043,55706,ok,ok=4/4; sum_out_tok=512; wall_s=2.93; warmup=2(max_tok=16); max_tokens=128
+mtp_no_async-code_summary-1024-c8-20261218-144514,mtp_no_async,code_summary,8,1024,128.0,998.1,41.03,234.16,256.9,56043,55706,ok,ok=8/8; sum_out_tok=1024; wall_s=3.99; warmup=2(max_tok=16); max_tokens=128
+mtp_batched_8192-open_qa-1024-c4-20261218-145046,mtp_batched_8192,open_qa,4,1024,128.0,471.0,25.93,51.39,215.76,56327,55993,ok,ok=4/4; sum_out_tok=512; wall_s=2.37; warmup=2(max_tok=16); max_tokens=128
+mtp_batched_8192-code_summary-1024-c8-20261218-145052,mtp_batched_8192,code_summary,8,1024,128.0,493.4,27.13,42.48,417.03,56870,56533,ok,ok=8/8; sum_out_tok=1024; wall_s=2.46; warmup=2(max_tok=16); max_tokens=128
+mtp_patched-open_qa-1024-c4-20261218-150011,mtp_patched,open_qa,4,1024,128.0,566.6,28.53,211.99,197.61,56031,55688,ok,ok=4/4; sum_out_tok=512; wall_s=2.59; warmup=2(max_tok=16); max_tokens=128
+mtp_patched-code_summary-1024-c8-20261218-150016,mtp_patched,code_summary,8,1024,128.0,936.2,36.03,222.37,284.1,56032,55692,ok,ok=8/8; sum_out_tok=1024; wall_s=3.60; warmup=2(max_tok=16); max_tokens=128

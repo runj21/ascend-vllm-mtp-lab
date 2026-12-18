@@ -1,0 +1,5 @@
+server health OK: http://127.0.0.1:8000
+=== run chunked_prefill-mixed-mixed1024x4096-c4-20261218-090012 ===
+{"run_id": "chunked_prefill-mixed-mixed1024x4096-c4-20261218-090012", "config_name": "chunked_prefill", "dataset": "mixed", "conc": 4, "target_in_tok": "mixed_1024_4096", "actual_out_tok": 128.0, "ttft_ms": 1126.6, "tpot_ms": 22.43, "p99_tpot_ms": 232.4, "tps": 126.98, "peak_hbm_npu0_mb": 55559, "peak_hbm_npu1_mb": 55224, "status": "ok", "notes": "ok=4/4; sum_out_tok=512; wall_s=4.03; warmup=2(max_tok=16); max_tokens=128"}
+=== run chunked_prefill-mixed-mixed1024x4096-c8-20261218-090018 ===
+{"run_id": "chunked_prefill-mixed-mixed1024x4096-c8-20261218-090018", "config_name": "chunked_prefill", "dataset": "mixed", "conc": 8, "target_in_tok": "mixed_1024_4096", "actual_out_tok": 128.0, "ttft_ms": 1903.8, "tpot_ms": 30.36, "p99_tpot_ms": 214.85, "tps": 174.16, "peak_hbm_npu0_mb": 55578, "peak_hbm_npu1_mb": 55244, "status": "ok", "notes": "ok=8/8; sum_out_tok=1024; wall_s=5.88; warmup=2(max_tok=16); max_tokens=128"}

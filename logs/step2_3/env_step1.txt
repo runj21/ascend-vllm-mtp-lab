@@ -1,0 +1,414 @@
+===== ENV SNAPSHOT STEP1 =====
+timestamp: 2026-12-18T08:18:21+00:00
+hostname: 72768c7e43b9
+
+===== npu-smi info =====
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.2.rc1                            Version: 26.2.rc1                                                    |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip  Phy-ID              | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 2     Ascend910           | OK            | 164.6                37                      0    / 0                |
+| 0     4                   | 0000:95:00.0  | 0                    0    / 0                3163 / 65536            |
++------------------------------------------------------------------------------------------------------------------+
+| 2     Ascend910           | OK            | -                    38                      0    / 0                |
+| 1     5                   | 0000:97:00.0  | 0                    0    / 0                2895 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 2                                                                              |
++===========================+===============+======================================================================+
+
+===== free -h =====
+               total        used        free      shared  buff/cache   available
+Mem:           2.0Ti       237Gi       386Gi       119Mi       1.4Ti       1.7Ti
+Swap:          4.0Gi       451Mi       3.6Gi
+
+===== df -h =====
+Filesystem                       Size  Used Avail Use% Mounted on
+overlay                          5.0G  2.5G  2.6G  49% /
+tmpfs                             64M     0   64M   0% /dev
+tmpfs                           1007G  8.0K 1007G   1% /sys/fs/cgroup
+shm                               16G  4.0K   16G   1% /dev/shm
+/dev/mapper/docker_vg-docker_lv  300G  672K  300G   1% /workspace
+/dev/mapper/vg_sda-lv_root       3.5T  114G  3.4T   4% /usr/local/dcmi
+179.121.63.2:/vol_bigfile         51T   39T   13T  76% /workspace/shared_assets
+tmpfs                           1007G     0 1007G   0% /proc/acpi
+tmpfs                           1007G     0 1007G   0% /proc/scsi
+tmpfs                           1007G     0 1007G   0% /sys/firmware
+
+===== env (filtered, redacted) =====
+ASCEND_AICPU_PATH=/usr/local/Ascend/cann-9.2.1
+ASCEND_HOME_PATH=/usr/local/Ascend/cann-9.2.1
+ASCEND_OPP_PATH=/usr/local/Ascend/cann-9.2.1/opp
+ASCEND_TOOLKIT_HOME=/usr/local/Ascend/cann-9.2.1
+ASCEND_TOOLKIT_LATEST_HOME=/usr/local/Ascend/ascend-toolkit/latest
+ATB_HOME_PATH=/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1
+CMAKE_PREFIX_PATH=/usr/local/Ascend/cann-9.2.1/toolkit/tools/tikicpulib/lib/cmake:/usr/local/Ascend/cann-9.2.1/lib64/cmake:/usr/local/Ascend/cann-9.2.1/toolkit/tools/tikicpulib/lib/cmake:/usr/local/Ascend/cann-9.2.1/lib64/cmake:/usr/local/Ascend/cann-9.2.1/toolkit/tools/tikicpulib/lib/cmake:/usr/local/Ascend/cann-9.2.1/lib64/cmake:/usr/local/Ascend/cann-9.2.1/toolkit/tools/tikicpulib/lib/cmake:/usr/local/Ascend/cann-9.2.1/lib64/cmake:/usr/local/Ascend/cann-9.2.1/toolkit/tools/tikicpulib/lib/cmake:/usr/local/Ascend/cann-9.2.1/lib64/cmake:/usr/local/Ascend/cann-9.2.1/toolkit/tools/tikicpulib/lib/cmake:/usr/local/Ascend/cann-9.2.1/lib64/cmake:/usr/local/Ascend/cann-9.2.1/toolkit/tools/tikicpulib/lib/cmake:/usr/local/Ascend/cann-9.2.1/lib64/cmake:/usr/local/Ascend/cann-9.2.1/toolkit/tools/tikicpulib/lib/cmake:/usr/local/Ascend/cann-9.2.1/lib64/cmake
+LD_LIBRARY_PATH=/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/examples:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/tests/atbopstest:/usr/local/Ascend/cann-9.2.1/lib64:/usr/local/Ascend/cann-9.2.1/lib64/plugin/opskernel:/usr/local/Ascend/cann-9.2.1/lib64/plugin/nnengine:/usr/local/Ascend/cann-9.2.1/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/examples:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/tests/atbopstest:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64/plugin:/usr/local/Ascend/ascend-toolkit/latest/lib64:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/opskernel:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/nnengine:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe/op_tiling:/usr/local/python3.12.16/lib::/usr/local/lib
+PATH=/root/.trae-cn-server/bin/stable-2938fce9cba02900c45200934c33add575ce6e91-debian10/modules/ai-agent/bin:/root/.trae-cn/plugins/trae-remote-official/lark/1.0.10/bin:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/bin:/usr/local/Ascend/cann-9.2.1/tools/bishengir/bin:/usr/local/Ascend/cann-9.2.1/bin:/usr/local/Ascend/cann-9.2.1/tools/ccec_compiler/bin:/usr/local/Ascend/cann-9.2.1/tools/profiler/bin:/usr/local/Ascend/cann-9.2.1/tools/ascend_system_advisor/asys:/usr/local/Ascend/cann-9.2.1/tools/show_kernel_debug_data:/usr/local/Ascend/cann-9.2.1/tools/msobjdump:/root/.trae-cn-server/bin/stable-2938fce9cba02900c45200934c33add575ce6e91-debian10/modules/ai-agent/bin:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/bin:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/bin:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/bin:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/bin:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/bin:/root/.cargo/bin:/usr/local/Ascend/ascend-toolkit/latest/bin:/usr/local/Ascend/ascend-toolkit/latest/compiler/ccec_compiler/bin:/usr/local/Ascend/ascend-toolkit/latest/tools/ccec_compiler/bin:/usr/local/python3.12.16/bin:/usr/local/Ascend/driver/bin
+PYTHONIOENCODING=utf-8
+PYTHONPATH=/usr/local/Ascend/cann-9.2.1/python/site-packages:/usr/local/Ascend/cann-9.2.1/opp/built-in/op_impl/ai_core/tbe::/usr/local/Ascend/ascend-toolkit/latest/python/site-packages:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe
+PYTHONUTF8=1
+SOC_VERSION=ascend910_9391
+TOOLCHAIN_HOME=/usr/local/Ascend/cann-9.2.1/toolkit
+TOOLHOST_CTX_CLI_PATH=/root/.trae-cn-server/bin/stable-2938fce9cba02900c45200934c33add575ce6e91-debian10/modules/ai-agent/bin/ctx-cli
+TOOLHOST_PATH_SUFFIX=/root/.trae-cn-server/bin/stable-2938fce9cba02900c45200934c33add575ce6e91-debian10/node_modules/@vscode/ripgrep/bin
+TRAE_JWT_TOKEN_PATH=***REDACTED***
+TRAE_NETWORK_SERVICE_CONFIG_PATH=/root/.trae-cn-server/bin/stable-2938fce9cba02900c45200934c33add575ce6e91-debian10/manifest.json
+
+===== CANN version info =====
+--- /usr/local/Ascend/ascend-toolkit/latest -> /usr/local/Ascend/cann-9.2.1 ---
+--- /usr/local/Ascend/cann-9.2.1/version.info ---
+cat: /usr/local/Ascend/cann-9.2.1/version.info: No such file or directory
+--- /usr/local/Ascend/cann-9.2.1/aarch64-linux/ascend_toolkit_install.info ---
+package_name=Ascend-cann-toolkit
+version=9.2.1
+innerversion=V100R001C12SPC002B201
+compatible_version=[V100R001C15],[V100R001C23],[V100R001C10],[V100R001C11],[V100R001C12]
+arch=aarch64
+os=linux
+path=/usr/local/Ascend/cann-9.2.1
+--- /usr/local/Ascend/cann-9.2.1/aarch64-linux/ascend_ops_install.info ---
+package_name=Ascend-cann-A3-ops
+version=9.2.1
+innerversion=V100R001C12SPC002B201
+compatible_version=[V100R001C15],[V100R001C23],[V100R001C10],[V100R001C11],[V100R001C12]
+arch=aarch64
+os=linux
+path=/usr/local/Ascend/cann-9.2.1
+--- /usr/local/Ascend/cann-9.2.1/compiler/version.info ---
+Version=9.2.1
+version_dir=cann
+required_package_runtime_version="9.2"
+required_package_ge-executor_version="9.2"
+required_package_metadef_version="9.2"
+required_package_bisheng-compiler_version="9.2"
+required_package_tbe-tik_version="9.2"
+timestamp=20261026_000125081
+--- /usr/local/Ascend/cann-9.2.1/opp/version.info ---
+Version=9.2.1
+version_dir=cann
+required_package_runtime_version=">=8.5"
+required_package_ge-executor_version=">=8.5"
+required_package_metadef_version=">=8.5"
+required_package_asc-devkit_version=">=8.5"
+required_package_bisheng-compiler_version=">=8.5"
+timestamp=20261026_000125081
+
+===== pip list =====
+Package                                  Version       Editable project location
+---------------------------------------- ------------- ---------------------------
+absl-py                                  2.5.1
+agent-detector                           2.0.0
+aiofiles                                 25.1.0
+aiohappyeyeballs                         2.7.1
+aiohttp                                  3.14.5
+aiosignal                                1.4.0
+annotated-doc                            0.0.5
+annotated-types                          0.8.0
+anthropic                                2.3.0
+anyio                                    4.15.1
+apache-tvm-ffi                           0.1.15.post1
+arctic_inference                         0.1.1
+asc_op_compile_base                      0.1.0
+asc_opc_tool                             0.1.0
+astor                                    0.8.1
+attrs                                    24.2.0
+auto_tune                                0.1.0
+av                                       19.0.2
+batch_invariant_ops                      1.0.0
+blake3                                   1.0.11
+blinker                                  1.9.0
+cachetools                               7.2.7
+cann_ops_nn                              1.0.1
+cann_ops_transformer                     1.0.0
+cannsim                                  0.1.0
+cbor2                                    6.1.5
+certifi                                  2026.10.23
+cffi                                     2.1.1
+charset-normalizer                       3.5.2
+click                                    8.5.0
+cloudpickle                              3.1.2
+cmake                                    4.4.4
+compressed-tensors                       0.17.0
+concurrent-log-handler                   0.9.31
+cryptography                             50.0.2
+Cython                                   3.3.0
+dataflow                                 0.0.1
+decorator                                5.1.1
+depyf                                    0.20.0
+detect-installer                         0.2.1
+dill                                     0.4.1
+dnspython                                2.9.0
+docstring_parser                         0.18.0
+einops                                   0.8.2
+email-validator                          2.3.0
+es_cv                                    1.0.0
+es_hccl                                  1.0.0
+es_math                                  1.0.0
+es_nn                                    1.0.0
+es_transformer                           1.0.0
+execnet                                  2.1.2
+fastapi                                  0.123.10
+fastapi-cli                              0.0.32
+fastapi-cloud-cli                        0.26.0
+fastar                                   0.12.0
+fastokens                                0.2.0
+filelock                                 4.2.4
+flash-linear-attention-npu-a3            26.9.1
+Flask                                    3.1.3
+frozenlist                               1.8.0
+fsspec                                   2026.9.0
+ge-py                                    0.0.1
+ge-py-custom-op-bridge                   0.0.1
+ge-py-pass-bridge                        0.0.1
+ge-py-runtime-native                     0.0.1
+googleapis-common-protos                 1.76.0
+grpcio                                   1.85.0
+h11                                      0.16.0
+h2                                       4.4.1
+hccl                                     0.1.0
+hf-xet                                   1.7.1
+hixl                                     0.0.1
+hpack                                    4.2.0
+httpcore                                 1.0.9
+httpcore2                                2.16.0
+httptools                                0.9.0
+httpx                                    0.28.1
+httpx2                                   2.16.0
+huggingface_hub                          1.33.0
+Hypercorn                                0.18.0
+hyperframe                               6.1.0
+idna                                     3.20
+ijson                                    3.6.0
+iniconfig                                2.3.1
+interegular                              0.3.3
+itsdangerous                             2.2.0
+Jinja2                                   3.1.6
+jiter                                    0.18.0
+jmespath                                 1.1.0
+jsonschema                               4.26.0
+jsonschema-specifications                2025.9.1
+lark                                     1.2.2
+llguidance                               1.7.6
+llm_datadist                             0.0.1
+llm_datadist_v1                          0.0.1
+llvmlite                                 0.50.0
+lm-format-enforcer                       0.11.3
+loguru                                   0.7.3
+markdown-it-py                           4.2.0
+MarkupSafe                               3.0.4
+mcp                                      2.3.0
+mcp-types                                2.3.0
+mdurl                                    0.1.2
+memcache_hybrid                          1.3.0
+memfabric_hybrid                         1.3.0
+mindstudio-kl                            26.2.0
+mindstudio-kpp                           26.2.0
+mindstudio-opgen                         26.0.0
+mindstudio-opst                          26.0.0
+mistral_common                           1.13.0
+model-hosting-container-standards        0.1.16
+modelscope                               1.37.1
+mooncake-transfer-engine                 0.3.13
+mpmath                                   1.3.0
+ms_service_profiler                      26.0.0
+msboost                                  26.2.0
+msgpack                                  1.2.4
+msgspec                                  0.22.0
+msobjdump                                0.1.0
+mspti                                    26.2.0
+multidict                                7.2.1
+networkx                                 3.7
+ninja                                    1.13.2
+numba                                    0.68.1
+numpy                                    1.26.4
+op_compile_tool                          0.1.0
+opc_tool                                 0.1.0
+openai                                   3.40.0
+openai-harmony                           0.0.8
+opencv-python-headless                   5.0.0.93
+opentelemetry-api                        1.45.1
+opentelemetry-exporter-http-transport    0.66b1
+opentelemetry-exporter-otlp              1.45.1
+opentelemetry-exporter-otlp-common       0.66b1
+opentelemetry-exporter-otlp-proto-common 1.45.1
+opentelemetry-exporter-otlp-proto-grpc   1.45.1
+opentelemetry-exporter-otlp-proto-http   1.45.1
+opentelemetry-proto                      1.45.1
+opentelemetry-sdk                        1.45.1
+opentelemetry-semantic-conventions       0.66b1
+opentelemetry-semantic-conventions-ai    0.5.1
+optype_collector                         0.1.0
+outlines_core                            0.2.14
+packaging                                26.3
+pandas                                   3.0.6
+pandas-stubs                             3.0.5.260914
+partial-json-parser                      0.2.1.1.post7
+pathlib2                                 2.3.7.post1
+pillow                                   13.0.0
+pip                                      26.2.2
+pluggy                                   1.7.0
+portalocker                              4.4.2
+priority                                 2.0.0
+prometheus_client                        0.26.0
+prometheus-fastapi-instrumentator        8.1.0
+propcache                                0.5.4
+protobuf                                 7.36.2
+psutil                                   6.0.0
+ptoas                                    0.65
+py-cpuinfo                               9.0.0
+pybase64                                 1.5.1
+pybind11                                 3.1.0
+pycountry                                26.2.16
+pycparser                                3.12
+pydantic                                 2.14.1
+pydantic_core                            2.50.1
+pydantic-extra-types                     2.11.2
+pydantic-settings                        2.16.2
+pyelftools                               0.33
+Pygments                                 2.21.0
+PyJWT                                    2.15.1
+pypto                                    0.3.0
+pytest                                   8.4.2
+pytest-xdist                             3.6.1
+python-dateutil                          3.0.0
+python-dotenv                            1.2.4
+python-json-logger                       4.2.0
+python-multipart                         0.0.32
+PyYAML                                   6.0.3
+pyzmq                                    27.2.0
+Quart                                    0.22.0
+ray                                      2.48.0
+referencing                              0.37.0
+regex                                    2026.9.29
+requests                                 2.34.2
+rich                                     15.0.0
+rich-toolkit                             0.20.6
+rignore                                  0.8.1
+rpds-py                                  2026.9.1
+safetensors                              0.8.0
+schedule_search                          0.0.1
+scipy                                    1.13.1
+semantic-version                         2.10.0
+sentencepiece                            0.2.2
+sentry-sdk                               2.73.0
+setproctitle                             1.3.8
+setuptools                               80.10.2
+setuptools-rust                          1.13.0
+setuptools-scm                           10.3.4
+shellingham                              1.5.4
+show_kernel_debug_data                   0.1.0
+six                                      1.17.0
+sniffio                                  1.3.1
+soundfile                                0.14.0
+soxr                                     1.1.0
+sse-starlette                            3.6.0
+starlette                                0.50.0
+superkernel                              0.1.0
+supervisor                               4.3.0
+sympy                                    1.14.0
+te                                       0.4.0
+tiktoken                                 0.14.0
+tokenizers                               0.22.2
+torch                                    2.10.0+cpu
+torch_npu                                2.10.0.post7
+torchaudio                               2.10.0+cpu
+torchvision                              0.25.0+cpu
+tqdm                                     4.70.1
+transformers                             5.14.1
+triton                                   3.6.0
+triton_ascend                            3.6.0.post2
+truststore                               0.10.5
+typer                                    0.27.3
+typing_extensions                        4.16.0
+typing-inspection                        0.4.4
+tzdata                                   2026.6
+urllib3                                  2.8.0
+uvicorn                                  0.54.0
+uvloop                                   0.23.0
+vcs-versioning                           2.6.0
+vllm                                     0.30.0+empty  /vllm-workspace/vllm
+vllm_ascend                              0.30.0        /vllm-workspace/vllm-ascend
+watchfiles                               1.3.0
+websockets                               17.3
+Werkzeug                                 3.1.9
+wheel                                    0.48.0
+wsproto                                  1.3.2
+xgrammar                                 0.2.8
+yarl                                     1.25.1
+
+===== Python env / NPU / model check =====
+=== Python ===
+executable: /usr/local/python3.12.16/bin/python3
+version: 3.12.16 (main, Oct 28 2026, 14:08:40) [GCC 11.4.0]
+platform: Linux-5.10.0-343.0.0.244.oe2203sp4.aarch64-aarch64-with-glibc2.35
+
+=== Package versions ===
+torch: 2.10.0+cpu
+torch_npu: 2.10.0.post7
+INFO 12-18 08:18:24 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-18 08:18:24 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-18 08:18:24 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 12-18 08:18:24 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-18 08:18:25 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm: 0.30.0
+vllm_ascend: unknown
+
+=== NPU check ===
+torch.npu.is_available(): True
+torch.npu.device_count(): 2
+npu:0 mem_get_info: free=65342185472 (60.85 GiB), total=65787658240 (61.27 GiB), used=0.41 GiB
+npu:0 device_name: Ascend910_9382
+npu:1 mem_get_info: free=65624440832 (61.12 GiB), total=65796046848 (61.28 GiB), used=0.16 GiB
+npu:1 device_name: Ascend910_9382
+
+=== Qwen3.6-35B-A3B config summary ===
+architectures: ['Qwen3_5MoeForConditionalGeneration']
+model_type: qwen3_5_moe
+text_config keys: ['attention_bias', 'attention_dropout', 'attn_output_gate', 'bos_token_id', 'dtype', 'eos_token_id', 'full_attention_interval', 'head_dim', 'hidden_act', 'hidden_size', 'initializer_range', 'layer_types', 'linear_conv_kernel_dim', 'linear_key_head_dim', 'linear_num_key_heads', 'linear_num_value_heads', 'linear_value_head_dim', 'mamba_ssm_dtype', 'max_position_embeddings', 'model_type', 'moe_intermediate_size', 'mtp_num_hidden_layers', 'mtp_use_dedicated_embeddings', 'num_attention_heads', 'num_experts', 'num_experts_per_tok', 'num_hidden_layers', 'num_key_value_heads', 'output_router_logits', 'pad_token_id', 'partial_rotary_factor', 'rms_norm_eps', 'rope_parameters', 'router_aux_loss_coef', 'shared_expert_intermediate_size', 'tie_word_embeddings', 'use_cache', 'vocab_size']
+text_config.model_type: qwen3_5_moe_text
+text_config.hidden_size: 2048
+text_config.num_hidden_layers: 40
+text_config.num_attention_heads: 16
+text_config.num_key_value_heads: 2
+text_config.head_dim: 256
+text_config.vocab_size: 248320
+text_config.max_position_embeddings: 262144
+text_config.dtype: bfloat16
+text_config.num_experts: 256
+text_config.num_experts_per_tok: 8
+text_config.moe_intermediate_size: 512
+text_config.full_attention_interval: 4
+text_config.mtp_num_hidden_layers: 1
+text_config.tie_word_embeddings: False
+top-level tie_word_embeddings: False
+vision_config: {'deepstack_visual_indexes': [], 'depth': 27, 'hidden_act': 'gelu_pytorch_tanh', 'hidden_size': 1152, 'in_channels': 3, 'initializer_range': 0.02, 'intermediate_size': 4304, 'model_type': 'qwen3_5_moe', 'num_heads': 16, 'num_position_embeddings': 2304, 'out_hidden_size': 2048, 'patch_size': 16}
+has chat_template.jinja: True
+
+=== Qwen3.6-35B-A3B shard index ===
+metadata: {'total_size': 71903645408.0}
+num tensors in weight_map: 1045
+num shards: 26
+shards: ['model-00001-of-00026.safetensors', 'model-00002-of-00026.safetensors', 'model-00003-of-00026.safetensors', 'model-00004-of-00026.safetensors', 'model-00005-of-00026.safetensors', 'model-00006-of-00026.safetensors', 'model-00007-of-00026.safetensors', 'model-00008-of-00026.safetensors', 'model-00009-of-00026.safetensors', 'model-00010-of-00026.safetensors', 'model-00011-of-00026.safetensors', 'model-00012-of-00026.safetensors', 'model-00013-of-00026.safetensors', 'model-00014-of-00026.safetensors', 'model-00015-of-00026.safetensors', 'model-00016-of-00026.safetensors', 'model-00017-of-00026.safetensors', 'model-00018-of-00026.safetensors', 'model-00019-of-00026.safetensors', 'model-00020-of-00026.safetensors', 'model-00021-of-00026.safetensors', 'model-00022-of-00026.safetensors', 'model-00023-of-00026.safetensors', 'model-00024-of-00026.safetensors', 'model-00025-of-00026.safetensors', 'model-00026-of-00026.safetensors']
+missing shard files: none
+
+=== Qwen3-0.6B files ===
+files: ['._____temp', '.msc', '.msc', '.mv', '.mv', 'LICENSE', 'README.md', 'README.md', 'config.json', 'configuration.json', 'generation_config.json', 'merges.txt', 'model.safetensors', 'model.safetensors', 'tokenizer.json', 'tokenizer_config.json', 'vocab.json']
+config.json: {'architectures': ['Qwen3ForCausalLM'], 'attention_bias': False, 'attention_dropout': 0.0, 'bos_token_id': 151643, 'eos_token_id': 151645, 'head_dim': 128, 'hidden_act': 'silu', 'hidden_size': 1024, 'initializer_range': 0.02, 'intermediate_size': 3072, 'max_position_embeddings': 40960, 'max_window_layers': 28, 'model_type': 'qwen3', 'num_attention_heads': 16, 'num_hidden_layers': 28, 'num_key_value_heads': 8, 'rms_norm_eps': 1e-06, 'rope_scaling': None, 'rope_theta': 1000000, 'sliding_window': None, 'tie_word_embeddings': True, 'torch_dtype': 'bfloat16', 'transformers_version': '4.51.0', 'use_cache': True, 'use_sliding_window': False, 'vocab_size': 151936}
+
+===== Addendum: distribution versions =====
+vllm: 0.30.0+empty
+vllm-ascend: 0.30.0
+torch: 2.10.0+cpu
+torch-npu: 2.10.0.post7
+transformers: 5.14.1

@@ -1,0 +1,57 @@
+start_profile status: 200
+stop_profile status: 200
+{
+  "config_name": "graph_on",
+  "case_name": "caseA_openqa_c4_1024",
+  "dataset": "open_qa",
+  "target_in_tok": 1024,
+  "conc": 4,
+  "max_tokens": 32,
+  "warmup": 2,
+  "wall_s": 1.766,
+  "success": 4,
+  "total": 4,
+  "results": [
+    {
+      "ok": true,
+      "ttft_ms": 296.58,
+      "tpot_ms": 43.81,
+      "latency_ms": 1654.75,
+      "out_tok": 32,
+      "chunks": 32,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 615.29,
+      "tpot_ms": 35.16,
+      "latency_ms": 1705.32,
+      "out_tok": 32,
+      "chunks": 32,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 898.44,
+      "tpot_ms": 27.49,
+      "latency_ms": 1750.66,
+      "out_tok": 32,
+      "chunks": 32,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "ttft_ms": 1188.09,
+      "tpot_ms": 18.61,
+      "latency_ms": 1765.07,
+      "out_tok": 32,
+      "chunks": 32,
+      "finish_reason": "length"
+    }
+  ],
+  "ttft_ms_mean": 749.6,
+  "tpot_ms_mean": 31.27,
+  "latency_ms_mean": 1718.95,
+  "out_tok_sum": 128,
+  "tps": 72.47
+}

@@ -1,0 +1,61 @@
+Step 2 参数核对（基于 /workspace/ascend_lab/logs/vllm_serve_help_head.txt、logs/step2_help_all.txt 与 vllm/vllm-ascend 源码）
+环境：vllm 0.30.0+empty, vllm-ascend 0.30.0, CANN 9.2.1, torch 2.10.0+cpu, torch_npu 2.10.0.post7
+
+[1] Tensor Parallel / 基础参数
+  --tensor-parallel-size N, -tp N        (default 1)
+  --host HOST, --port PORT               (default port 8000)
+  --served-model-name NAME
+  --max-model-len N
+  --gpu-memory-utilization F
+  --max-num-seqs N
+  --trust-remote-code, --no-trust-remote-code
+  --enable-prefix-caching, --no-enable-prefix-caching
+
+[2] 图模式（ACLGraph / enforce-eager）
+  --enforce-eager, --no-enforce-eager
+      帮助文本：等价于 -cc.mode=none -cc.cudagraph_mode=none，关闭 torch.compile 与图捕获。
+  --compilation-config JSON, -cc JSON   （也支持 -cc.cudagraph_mode=... 简写）
+      cudagraph_mode 可选：NONE / PIECEWISE / FULL / FULL_DECODE_ONLY / FULL_AND_PIECEWISE
+  vllm-ascend 行为：
+      - platform.support_static_graph_mode() = True
+      - 静态图 wrapper = vllm_ascend.compilation.acl_graph.ACLGraphWrapper
+      - V1 默认 cudagraph_mode = FULL_AND_PIECEWISE（未传 --enforce-eager 时）
+      - 若 cudagraph_mode 不被 NPU 支持，platform 会回退到 NONE 并关闭 npugraph_ex/static_kernel
+  => 组 A baseline_eager：--enforce-eager
+  => 组 B graph_on：不传 --enforce-eager（使用默认 ACLGraph 静态图配置）
+
+[3] Chunked Prefill
+  --enable-chunked-prefill, --no-enable-chunked-prefill
+      帮助文本：prefill 可按剩余 max_num_batched_tokens 分块（default None，V1 scheduler 默认 True）
+  --max-num-batched-tokens N            （单步最大 token 数，支持 1k/2k 等写法）
+  --long-prefill-token-threshold N      （长 prefill 判定阈值，0 关闭）
+  => 组 C chunked_prefill：在组 B 基础上显式加
+       --enable-chunked-prefill --max-num-batched-tokens 2048
+       （用于让 4096 输入分成 2 个 chunk，并测试 1024/4096 混合批次）
+
+[4] MTP / Speculative Decoding
+  --speculative-config JSON, -sc JSON   （也支持 --spec-model / --spec-tokens）
+      JSON 字段：method, model, num_speculative_tokens, draft_tensor_parallel_size 等
+  qwen3_5_moe MTP 支持证据：
+      - vllm/config/speculative.py 对 qwen3_5_moe / qwen3_5_moe_text 自动映射为
+        architectures=["Qwen3_5MoeMTP"], model_type="qwen3_5_mtp"
+      - vllm 已注册 Qwen3_5MoeMTP（vllm/model_executor/models/qwen3_5_mtp.py）
+      - vllm-ascend spec_decode/llm_base_proposer.py 含 Qwen3_5MoeForConditionalGeneration 分支
+      - 模型权重索引中存在 19 个 mtp.* 张量（mtp.fc.weight, mtp.layers.0.*）
+  => 组 D mtp_on：在组 B 基础上加
+       --speculative-config '{"method":"mtp","num_speculative_tokens":1}'
+
+[5] 公共启动参数（各组一致）
+  MODEL=/workspace/shared_assets/models/Qwen/Qwen3.6-35B-A3B
+  --host 127.0.0.1 --port 8000 --served-model-name qwen3.6-35b-a3b
+  --tensor-parallel-size 2
+  --dtype bfloat16
+  --max-model-len 16384
+  --gpu-memory-utilization 0.85
+  --trust-remote-code
+
+[6] 压测请求约定
+  POST /v1/chat/completions, stream=true, max_tokens=128, temperature=0
+  stream_options={"include_usage": true}
+  chat_template_kwargs={"enable_thinking": false}（避免 128 token 全部消耗在思考段）
+  每个请求附加唯一 run/prompt 前缀 nonce，规避 Prefix Cache 命中；每轮先做 1~2 次 warmup 且不计入统计。

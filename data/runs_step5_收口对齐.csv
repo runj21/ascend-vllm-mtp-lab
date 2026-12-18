@@ -1,0 +1,3 @@
+config_name,case,conc,in_tok,max_tokens,ttft_ms,tpot_ms,p99_tpot_ms,tps,peak_hbm_npu0_mb,peak_hbm_npu1_mb,status
+graph_on_batched8192,open_qa,4,1024,128,403.8,15.59,23.89,214.0,55723,55384,ok
+graph_on_batched8192,code_summary,8,1024,128,498.6,16.98,18.18,384.81,56282,55944,ok
