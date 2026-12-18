@@ -1,0 +1,60 @@
+{
+  "graph_on_batched8192": {
+    "op_rows_total_ms": 1232.92,
+    "trace_span_s": 0.998,
+    "busy_s": 0.83,
+    "idle_ratio": 0.1685,
+    "device_state_dur_ms": {
+      "Computing": 584.37,
+      "Communication": 218.65,
+      "Free": 194.85
+    },
+    "device_free_ratio": 0.1953,
+    "api": {
+      "launch_cnt": 6619,
+      "launch_ms": 51.45,
+      "sync_event_cnt": 70,
+      "sync_event_ms": 290.37,
+      "sync_stream_cnt": 32,
+      "sync_stream_ms": 113.26,
+      "mdl_exec_cnt": 32
+    },
+    "client": {
+      "wall_s": 1.007,
+      "ttft_ms_mean": 461.84,
+      "tpot_ms_mean": 17.28,
+      "tps": 127.17,
+      "out_tok_sum": 128,
+      "conc": 4
+    }
+  },
+  "mtp_batched_8192": {
+    "op_rows_total_ms": 859.97,
+    "trace_span_s": 1.069,
+    "busy_s": 0.624,
+    "idle_ratio": 0.416,
+    "device_state_dur_ms": {
+      "Computing": 504.53,
+      "Communication": 74.25,
+      "Free": 489.79
+    },
+    "device_free_ratio": 0.4584,
+    "api": {
+      "launch_cnt": 8663,
+      "launch_ms": 73.38,
+      "sync_event_cnt": 99,
+      "sync_event_ms": 271.7,
+      "sync_stream_cnt": 18,
+      "sync_stream_ms": 0.18,
+      "mdl_exec_cnt": 36
+    },
+    "client": {
+      "wall_s": 1.077,
+      "ttft_ms_mean": 498.21,
+      "tpot_ms_mean": 32.92,
+      "tps": 118.84,
+      "out_tok_sum": 128,
+      "conc": 4
+    }
+  }
+}

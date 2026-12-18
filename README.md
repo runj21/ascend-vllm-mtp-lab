@@ -16,8 +16,9 @@
 | 3 | MTP 为什么退化？ | **是 host 侧空泡，而非 NPU 算力。** 设备 Free 时间增加约 350ms，与墙钟时间增量近似 1:1，而 busy 时间反而略降。根因是每步 target/draft 双图回放 + D2H / accepted-token 事件同步。 |
 | 4 | 能否回收空泡？ | **`--max-num-batched-tokens 8192`**（无改码）把 p99 TPOT 砍掉约 80%。一个语义等价的 `event.query()` 补丁实测无收益，已回滚。 |
 | 5 | MTP+E2 是否彻底反超纯静态图？ | **场景分化（非全面反超）：** 静态图在 TPOT / p99 / TTFT 上占优；MTP+E2 仅在高并发聚合 TPS 上略胜。 |
+| 6 | 封箱补证：空泡真被回收？TPS 差异显著？ | **设备侧证实**：batched 8192 使静态图 Device Free 53.2%→19.5%；但 n=3 证明 caseB TPS 优势不显著。53% 的 Free 主要是"没喂饱"（c8→c32 TPS +122%）。 |
 
-**推荐默认配置**：延迟敏感 / 交互式 → 静态图（关 MTP）+ batched 8192；吞吐优先 / 离线 → MTP + batched 8192。
+**推荐默认配置（封箱版）**：默认一律 `graph_on_batched8192`（静态图 + batched 8192）+ 并发≥16；MTP 仅在明确需要其名义吞吐增益且能接受长尾抖动时考虑。
 
 > 完整中文分析见 [`reports/完整分析报告.md`](reports/完整分析报告.md)。其中第四步、第五步为详细分析（执行过程 / 关键发现 / 问题原因 / 影响范围 / 改进建议），第二步、第三步仅保留结论速览。
 
@@ -63,7 +64,8 @@
 ```
 .
 ├── reports/
-│   ├── 完整分析报告.md              中文总报告（step2/3 速览 + step4/5 详细 + 后续优化方向）
+│   ├── 完整分析报告.md              中文总报告（step2/3 速览 + step4/5/6 详细）
+│   ├── closure_证据补齐与封箱.md     第六步封箱报告（并发/n=3/trace/干净baseline）
 │   ├── figures/                     3 张 SVG 图表（性能对比 / 设备空泡 / 配置推荐）
 │   ├── step2_基线与控制变量压测.md   第二步完整报告
 │   ├── step3_MTP退化根因诊断.md      第三步根因诊断（核心）
@@ -74,6 +76,8 @@
 │   ├── runs_step2_全量压测.csv       第二步：20 个 run
 │   ├── runs_step4_参数对照.csv       第四步：6 个 run（3 配置 × 2 case）
 │   ├── runs_step5_收口对齐.csv       第五步：2 个 run
+│   ├── runs_step6_closure_n3.csv     第六步：探针2 + n=3×4 + 干净baseline = 15 行
+│   ├── closure_trace_metrics.json    第六步：batched 8192 后的 trace 指标
 │   ├── step3_trace_metrics.json      profiler trace 指标
 │   ├── trace_summary/               4 个 case 级 profile 摘要
 │   ├── hbm/                         26 个 npu-smi 峰值显存采样
