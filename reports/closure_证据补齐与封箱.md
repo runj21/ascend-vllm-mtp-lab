@@ -71,6 +71,25 @@ Step3 的 trace 抓于**未加 batched 8192** 的服务；本次 trace 在**同�
 - **但 MTP 在 batched 8192 后 Free 仍高达 45.8%，是静态图 19.5% 的 2.35 倍**——这解释了为什么 MTP 的 TPOT/p99 始终落后于静态图：batched 8192 削平了调度毛刺，但 MTP 固有的每 token draft/target 双图回放开销仍在。
 - sync_event 总耗时占比不降反升（静态图 trace 窗口更短但 sync 290ms），印证 step4 的 `event.query()` 补丁瞄准的 event 同步并非空泡主因——真正的主因是"批没喂饱 + 每 token launch/draft 开销"，与本轮并发探针和 launch 归一化数据一致。
 
+### 3.1 对 45.8% 的专项复核（应质疑而做的逐事件核对）
+
+针对"MTP 45.8% 是否算错"的质疑，从原始 `msprof_*.json` 逐事件复核（`verify_free_ratio.py`）：
+
+| 核对项 | 结果 | 判定 |
+|---|---|---|
+| 算术 | 489.79 / (504.53+74.25+489.79) = **45.84%** | ✅ 正确，与报告一致 |
+| 重复计数 | Computing 有 3284 个重叠对，但 Free / Communication **无重叠** | ✅ 分母无重复计数 |
+| 计数口径 | `Communication(Not Overlapped)`、`Group ... Communication` 与 `Communication` dur 完全相同（74.25ms），是同批事件的三个标签视图 | ✅ 原口径只算一次是对的；若重复相加会得错误值 40.2% |
+| 独立方法交叉验证 | `task_time` idle_ratio=41.6%，与 device Free 45.8% 差 4pp | ✅ 两套独立方法同向印证 |
+| 时间分桶稳定性 | closure_mtp 全程 Free 在 31%~67% 波动，**没有稳态段**；step3 的 trace 前 7 桶稳定在 65%~77% | ⚠️ 本次窗口处于瞬态，见下 |
+
+**结论：45.8% 没有算错，但它是一个"极短窗口（约 1 秒、128 token）的观测值"，不是稳态空泡常数。** 使用时需注意：
+
+1. **数量级可信、精确值不宜过度解读**：两套独立方法（device timeline 与 task_time）都指向 MTP 的空泡显著高于静态图（45.8% vs 19.5%），这个**相对关系稳健**；但绝对值 45.8% 受 1 秒窗口起止点影响，可能有 ±5~10pp 波动。
+2. **MTP 的 Communication 只有 74ms（静态图 219ms）是采样窗口差异，不是"MTP 通信更少"**：MTP 的 128 输出 token 只对应约 18 个 decode 步（每步接受约 1.9 token，见 client 的 chunks=18），而静态图是 32 步——步数少导致通信事件总量少，不能据此推断单次通信开销。
+3. **MTP 的高 Free 更可能来自"decode 步少 + 每步启动开销"**：18 步里每步都有固定的 host→NPU 启动与同步，摊到 1 秒窗口就是大量设备空转；这与 step3 的诊断（host 空泡）一致，也与本轮并发探针（并发不足放大 Free）一致。
+4. **若要精确稳态空泡，需要更长的 trace**（如 max_tokens=128、多轮、conc=16/32），本次极短 trace 只用于"有无显著空泡"的定性判断——这个定性结论（MTP 空泡远大于静态图）成立。
+
 ---
 
 ## 四、干净 baseline caseA（替换冷启动异常值）
